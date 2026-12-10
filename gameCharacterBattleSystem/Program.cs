@@ -7,6 +7,7 @@ namespace gameCharacterBattleSystem
         
         static void Main(string[] args)
         {
+            
 
             BattleController controller;
 
@@ -28,56 +29,98 @@ namespace gameCharacterBattleSystem
 
             bool exitGame = false;
 
+            int score=0;
+
             while (exitGame ==false)
             {
 
-
-            }
-
-            int key = 0;
-
-            Console.WriteLine("choose your character to enter the battle");
-            Console.WriteLine("enter '1' to choose " + man1.getCharacter(0).getName() +", the " + man1.getCharacter(0).getType());
-            Console.WriteLine("current health:" + man1.getCharacter(0).getHealth());
-            Console.WriteLine();
-            Console.WriteLine("enter '2' to choose " + man1.getCharacter(1).getName() + ", the " + man1.getCharacter(1).getType());
-            Console.WriteLine("current health:" + man1.getCharacter(1).getHealth());
-            Console.WriteLine();
-            Console.WriteLine("enter '3' to choose " + man1.getCharacter(2).getName() + ", the " + man1.getCharacter(2).getType());
-            Console.WriteLine("current health:" + man1.getCharacter(2).getHealth());
-
-            do
-            {
-                try
+                if (man1.getCharCount() == 0)
                 {
-                    key = int.Parse(Console.ReadLine());
+                    Console.WriteLine("all characters have fought and faced defeat");
+                    Console.WriteLine("together, you won " + score + " fights.");
+                    exitGame = true;
+                    break;
                 }
-                catch
+
+                int key = 0;
+
+
+
+
+
+                Console.WriteLine("choose your character to enter the battle");
+
+                for (int i = 0; i < man1.getCharCount(); i++)
                 {
-                    Console.WriteLine("enter a number between 1 and 3");
+                    Console.WriteLine("enter '" +(i+1)+ "' to choose " + man1.getCharacter(i).getName() + ", the " + man1.getCharacter(i).getType());
+                    Console.WriteLine("current health:" + man1.getCharacter(i).getHealth());
                 }
-            } while (key != 1 && key != 2 && key != 3 );
 
-            key--;
 
-            controller = new BattleController(man1.getCharacter(key));
-            Console.Clear();
-            while (controller.getBattling() == true)
-            {
+                //Console.WriteLine("enter '1' to choose " + man1.getCharacter(0).getName() + ", the " + man1.getCharacter(0).getType());
+                //Console.WriteLine("current health:" + man1.getCharacter(0).getHealth());
+                //Console.WriteLine();
+                //Console.WriteLine("enter '2' to choose " + man1.getCharacter(1).getName() + ", the " + man1.getCharacter(1).getType());
+                //Console.WriteLine("current health:" + man1.getCharacter(1).getHealth());
+                //Console.WriteLine();
+                //Console.WriteLine("enter '3' to choose " + man1.getCharacter(2).getName() + ", the " + man1.getCharacter(2).getType());
+                //Console.WriteLine("current health:" + man1.getCharacter(2).getHealth());
+
+                do
+                {
+                    try
+                    {
+                        key = int.Parse(Console.ReadLine());
+                    }
+                    catch
+                    {
+                        Console.WriteLine("enter a number between 1 and " + man1.getCharCount());
+                    }
+                } while (key<1 || key>man1.getCharCount());
+
+                key--;
+
+                controller = new BattleController(man1.getCharacter(key));
+                Console.Clear();
+                while (controller.getBattling() == true)
+                {
+
+                    controller.statReport();
+                    controller.playerTurn();
+                    Console.WriteLine();
+                }
+
+                Console.Clear();
                 
-                controller.statReport();
-                controller.playerTurn();
-                Console.WriteLine();
-            }
 
-            if (controller.getWon() == true)
-            {
-                Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + " won the battle");
+                if (controller.getWon() == true)
+                {
+                    Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + ", won the battle");
+                    score++;
+                }
+                else
+                {
+                    Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + ", lost the battle");
+                    if (man1.getCharacter(key).getHealth() <= 0)
+                    {
+                        man1.removeCharacter(man1.getCharacter(key));
+
+                        for (int i = 0; i < man1.getCharCount(); i++)
+                        {
+                            man1.indexFind(i).setId(i);
+                        }
+
+                    }
+                }
+
+                Console.WriteLine();
+                Console.WriteLine("press any key to continue");
+                Console.ReadLine();
+                Console.Clear();
+
             }
-            else
-            {
-                Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + " lost the battle");
-            }
+            
+            
             
 
 

@@ -9,6 +9,8 @@ namespace gameCharacterBattleSystem
 
         private List<Character> characterList = new List<Character>();
 
+        
+
         public void addCharacter(Character character)
         {
             characterList.Add(character);
@@ -46,6 +48,16 @@ namespace gameCharacterBattleSystem
             }
             
             
+        }
+
+        public int getCharCount()
+        {
+            return characterList.Count;
+        }
+
+        public Character indexFind(int i)
+        {
+            return characterList[i];
         }
 
         public void printCharacters()
