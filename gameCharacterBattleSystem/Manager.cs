@@ -91,7 +91,7 @@ namespace gameCharacterBattleSystem
             {
                 for (int j = 0; j < tempCharacters.Length-1; j++)
                 {
-                    if (tempCharacters[j].getHealth() > tempCharacters[j+1].getHealth())
+                    if (tempCharacters[j].getHealth() < tempCharacters[j+1].getHealth())
                     {
                         Character temp = tempCharacters[j + 1];
                         tempCharacters[j+1] = tempCharacters[j];
