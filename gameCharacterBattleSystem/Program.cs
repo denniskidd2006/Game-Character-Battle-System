@@ -13,8 +13,8 @@ namespace gameCharacterBattleSystem
             Console.WriteLine( );
             Manager man1 = new Manager();
             Knight andy = new Knight(0, 150, 10, 1, "andy");
-            Archer mandy = new Archer(1, 1, 1, 1, "mandy");
-            Mage randy = new Mage(2, 1, 1, 1, "randy");
+            Archer mandy = new Archer(1, 75, 20, 1, "mandy");
+            Mage randy = new Mage(2, 100, 12, 1, "randy");
 
             man1.addCharacter(andy);
             man1.addCharacter(mandy);
@@ -26,13 +26,25 @@ namespace gameCharacterBattleSystem
 
             Console.Clear();
 
+            bool exitGame = false;
+
+            while (exitGame ==false)
+            {
+
+
+            }
+
             int key = 0;
 
             Console.WriteLine("choose your character to enter the battle");
             Console.WriteLine("enter '1' to choose " + man1.getCharacter(0).getName() +", the " + man1.getCharacter(0).getType());
+            Console.WriteLine("current health:" + man1.getCharacter(0).getHealth());
+            Console.WriteLine();
             Console.WriteLine("enter '2' to choose " + man1.getCharacter(1).getName() + ", the " + man1.getCharacter(1).getType());
+            Console.WriteLine("current health:" + man1.getCharacter(1).getHealth());
+            Console.WriteLine();
             Console.WriteLine("enter '3' to choose " + man1.getCharacter(2).getName() + ", the " + man1.getCharacter(2).getType());
-
+            Console.WriteLine("current health:" + man1.getCharacter(2).getHealth());
 
             do
             {
@@ -58,8 +70,18 @@ namespace gameCharacterBattleSystem
                 Console.WriteLine();
             }
 
+            if (controller.getWon() == true)
+            {
+                Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + " won the battle");
+            }
+            else
+            {
+                Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + " lost the battle");
+            }
+            
 
-            Console.WriteLine(man1.getCharacter(key).getName());
+
+            //Console.WriteLine(man1.getCharacter(key).getName());
 
 
         }

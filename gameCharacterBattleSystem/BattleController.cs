@@ -44,7 +44,7 @@ namespace gameCharacterBattleSystem
         public void statReport()
         {
             Console.WriteLine( playerCharacter.getName() + ", your " + playerCharacter.getType() + "'s " + "health: " + playerCharacter.getHealth());
-            Console.WriteLine(enemy.getName() + enemy.getType() + "'s " + "health: " + enemy.getHealth());
+            Console.WriteLine(enemy.getName() + " " + enemy.getType() + "'s " + "health: " + enemy.getHealth());
         }
 
         public void playerTurn()
