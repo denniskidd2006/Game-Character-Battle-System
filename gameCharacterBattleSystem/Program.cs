@@ -31,6 +31,8 @@ namespace gameCharacterBattleSystem
 
             int score=0;
 
+            Character tempChar = new Character(1,1,1,1 , "" ,"");
+
             while (exitGame ==false)
             {
 
@@ -56,7 +58,13 @@ namespace gameCharacterBattleSystem
                     Console.WriteLine("current health:" + man1.getCharacter(i).getHealth());
                 }
                 Console.WriteLine();
-                Console.WriteLine("enter " + (man1.getCharCount()+1) + " to quit");
+                Console.WriteLine("enter " + (man1.getCharCount() + 1) + " to quit");
+                Console.WriteLine();
+                Console.WriteLine("enter " + (man1.getCharCount() + 2) + " to search for characters by name");
+                Console.WriteLine();
+                Console.WriteLine("enter " + (man1.getCharCount() + 3) + " to display characters sorted by remaining health");
+
+
 
                 //Console.WriteLine("enter '1' to choose " + man1.getCharacter(0).getName() + ", the " + man1.getCharacter(0).getType());
                 //Console.WriteLine("current health:" + man1.getCharacter(0).getHealth());
@@ -77,10 +85,50 @@ namespace gameCharacterBattleSystem
                             exitGame = true;
                             break; 
                         }
+                        else if (key == man1.getCharCount() + 2)
+                        {
+                            Console.WriteLine("enter the name of a character in the list");
+                            string search = Console.ReadLine();
+                            string searchSuccess;
+                            bool success = false;
+                            
+                            for (int i = 0; i < man1.getCharCount(); i++)
+                            {
+                                if (man1.indexFind(i).getName() == search)
+                                {
+                                    success = true;
+                                    searchSuccess = search;
+                                    tempChar = man1.indexFind(i);
+                                }
+                            }
+                            if (success == false)
+                            {
+                                Console.WriteLine("search failed");
+                            }
+                            else
+                            {
+                                Console.WriteLine();
+                                man1.printACharacter(tempChar);
+                            }
+
+                            
+                        }
+                        else if (key == man1.getCharCount() + 3)
+                        {
+                            Character[] tempCharArray = new Character[man1.getCharCount()];
+                            for (int i = 0; i < tempCharArray.Length; i++)
+                            {
+                                tempCharArray[i]=man1.indexFind(i);
+                            }
+
+                            man1.sortByHealth(tempCharArray);
+
+
+                        }
                     }
                     catch
                     {
-                        Console.WriteLine("enter a number between 1 and " + (man1.getCharCount()+1));
+                        Console.WriteLine("enter a number between 1 and " + (man1.getCharCount()+3));
                     }
                 } while (key<1 || key>man1.getCharCount());
 

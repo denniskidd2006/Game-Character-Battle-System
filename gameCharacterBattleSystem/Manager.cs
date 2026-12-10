@@ -60,6 +60,16 @@ namespace gameCharacterBattleSystem
             return characterList[i];
         }
 
+        public void printACharacter(Character CHARACTER)
+        {
+            Console.WriteLine("ID: " + CHARACTER.getId());
+            Console.WriteLine("Attack: " + CHARACTER.getAttack());
+            Console.WriteLine("Health: " + CHARACTER.getHealth());
+            Console.WriteLine("Defence: " + CHARACTER.getDef());
+            Console.WriteLine("Name: " + CHARACTER.getName());
+            Console.WriteLine("Type: " + CHARACTER.getType());
+        }
+
         public void printCharacters()
         {
            
@@ -73,6 +83,30 @@ namespace gameCharacterBattleSystem
                 Console.WriteLine(characterList[i].getType());
                 Console.WriteLine();
             }
+        }
+
+        public void sortByHealth(Character[] tempCharacters)
+        {
+            for (int i = 0; i < tempCharacters.Length; i++)
+            {
+                for (int j = 0; j < tempCharacters.Length-1; j++)
+                {
+                    if (tempCharacters[j].getHealth() > tempCharacters[j+1].getHealth())
+                    {
+                        Character temp = tempCharacters[j + 1];
+                        tempCharacters[j+1] = tempCharacters[j];
+                        tempCharacters[j] = temp;
+                    }
+                    
+                }
+            }
+            for (int i = 0; i < tempCharacters.Length; i++)
+            {
+                Console.WriteLine(tempCharacters[i].getName() + " " + tempCharacters[i].getHealth());
+            }
+
+
+
         }
 
     }
