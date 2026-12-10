@@ -55,7 +55,8 @@ namespace gameCharacterBattleSystem
                     Console.WriteLine("enter '" +(i+1)+ "' to choose " + man1.getCharacter(i).getName() + ", the " + man1.getCharacter(i).getType());
                     Console.WriteLine("current health:" + man1.getCharacter(i).getHealth());
                 }
-
+                Console.WriteLine();
+                Console.WriteLine("enter " + (man1.getCharCount()+1) + " to quit");
 
                 //Console.WriteLine("enter '1' to choose " + man1.getCharacter(0).getName() + ", the " + man1.getCharacter(0).getType());
                 //Console.WriteLine("current health:" + man1.getCharacter(0).getHealth());
@@ -71,12 +72,22 @@ namespace gameCharacterBattleSystem
                     try
                     {
                         key = int.Parse(Console.ReadLine());
+                        if (key == man1.getCharCount() + 1)
+                        {
+                            exitGame = true;
+                            break; 
+                        }
                     }
                     catch
                     {
-                        Console.WriteLine("enter a number between 1 and " + man1.getCharCount());
+                        Console.WriteLine("enter a number between 1 and " + (man1.getCharCount()+1));
                     }
                 } while (key<1 || key>man1.getCharCount());
+
+                if (exitGame == true)
+                {
+                    break;
+                }
 
                 key--;
 
