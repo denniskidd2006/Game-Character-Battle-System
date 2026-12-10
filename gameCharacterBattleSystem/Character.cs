@@ -8,6 +8,7 @@ namespace gameCharacterBattleSystem
     {
         private int id, health, attack, defence;
         private string name, type;
+        private bool defend=false;
 
         public int getId()
         {
@@ -68,6 +69,18 @@ namespace gameCharacterBattleSystem
         {
             type = TYPE;
         }
+
+        public bool getDefend()
+        {
+            return defend;
+        }
+
+        public void setDefend(bool DEFEND)
+        {
+            defend = DEFEND;
+        }
+
+
 
         public Character (int ID, int HEALTH, int ATTACK, int DEF, string NAME, string TYPE)
         {
