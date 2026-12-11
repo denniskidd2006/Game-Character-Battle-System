@@ -151,29 +151,53 @@ namespace gameCharacterBattleSystem
 
                 controller = new BattleController(man1.getCharacter(key));
                 Console.Clear();
+
+                
+
+                bool start=true;
                 while (controller.getBattling() == true)
                 {
+                    if (start == true)
+                    {
+                        batData.setLog(batData.getLog() + "battle starting between " + man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + " and enemy " + controller.getEnemy().getType() +"\n");
+                        start = false;
+                    }
 
                     controller.statReport();
                     controller.playerTurn();
                     Console.WriteLine();
+
+                    //batData.setLog(batData.getLog() + "player health: " + man1.getCharacter(key).getHealth() + "\n");
+                    //batData.setLog(batData.getLog() + "enemy health: " + controller.getEnemy().getHealth() + "\n");
+
                 }
 
                 Console.Clear();
+
+                batData.setLog(batData.getLog() + controller.getBatLog());
                 
 
                 if (controller.getWon() == true)
                 {
                     Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + ", won the battle");
                     score++;
+                    batData.setLog(batData.getLog() + "player won the round. current score: " + score + "\n");
+                    batData.setLog(batData.getLog() + "" + "\n");
 
                 }
                 else
                 {
                     Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + ", lost the battle");
+                    
                     if (man1.getCharacter(key).getHealth() <= 0)
                     {
+
+                        batData.setLog(batData.getLog() + "the battle was lost." + "\n");
+                        batData.setLog(batData.getLog() + man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + " has been eliminated." + "\n");
+                        batData.setLog(batData.getLog() + "" + "\n");
+
                         man1.removeCharacter(man1.getCharacter(key));
+                        
 
                         for (int i = 0; i < man1.getCharCount(); i++)
                         {
@@ -183,12 +207,14 @@ namespace gameCharacterBattleSystem
                     }
                 }
 
+
+
+                batData.writeToFile();
                 Console.WriteLine();
                 Console.WriteLine("press any key to continue");
                 Console.ReadLine();
                 Console.Clear();
-                batData.setLog(controller.getBatLog());
-                batData.writeToFile();
+                
 
             }
             

@@ -23,6 +23,8 @@ namespace gameCharacterBattleSystem
 
         private string batLog="";
 
+
+
         public BattleController(Character character)
         {
             playerCharacter = character;
@@ -66,6 +68,9 @@ namespace gameCharacterBattleSystem
 
             do
             {
+                setBatLog(getBatLog() + "player health: " + playerCharacter.getHealth() + "\n");
+                setBatLog(getBatLog() + "enemy health: " + enemy.getHealth() + "\n");
+
                 try
                 {
                     key = int.Parse(Console.ReadLine());
@@ -122,6 +127,7 @@ namespace gameCharacterBattleSystem
                                 enemy.setHealth(enemy.getHealth() - (archer.powerShot()/2));
                                 enemy.setDefend(false) ;
                             }
+
                                 
                             break;
                         case "Mage":
@@ -165,10 +171,12 @@ namespace gameCharacterBattleSystem
                         playerCharacter.setDefend(false);
                     }    
                     Console.WriteLine("the enemy attacked");
+                    setBatLog(getBatLog() + "the enemy attacked" + "\n");
                     break;
                 case 1:
                     enemy.setDefend(true);
                     Console.WriteLine("the enemy is defending");
+                    setBatLog(getBatLog() + "the enemy defended" + "\n");
                     break;
             }
 
@@ -219,6 +227,10 @@ namespace gameCharacterBattleSystem
             batLog = BATLOG;
         }
 
+        public  Character getEnemy()
+        {
+            return enemy;
+        }
 
     }
 }
