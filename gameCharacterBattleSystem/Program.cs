@@ -7,7 +7,17 @@ namespace gameCharacterBattleSystem
         
         static void Main(string[] args)
         {
+            //string start = File.ReadLines("battleLog.txt").First();
+
+            //if (start == "start")
+            //{
+
+            //}
+
             
+
+
+            BattleData batData = new BattleData();
 
             BattleController controller;
 
@@ -156,6 +166,7 @@ namespace gameCharacterBattleSystem
                 {
                     Console.WriteLine(man1.getCharacter(key).getName() + ", the " + man1.getCharacter(key).getType() + ", won the battle");
                     score++;
+
                 }
                 else
                 {
@@ -176,6 +187,8 @@ namespace gameCharacterBattleSystem
                 Console.WriteLine("press any key to continue");
                 Console.ReadLine();
                 Console.Clear();
+                batData.setLog(controller.getBatLog());
+                batData.writeToFile();
 
             }
             

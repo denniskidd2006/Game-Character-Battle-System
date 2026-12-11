@@ -21,6 +21,8 @@ namespace gameCharacterBattleSystem
 
         private bool lost;
 
+        private string batLog="";
+
         public BattleController(Character character)
         {
             playerCharacter = character;
@@ -77,6 +79,7 @@ namespace gameCharacterBattleSystem
             switch (key)
             {
                 case 1:
+                    setBatLog(getBatLog()+"player performed an attack \n");
                     if (enemy.getDefend() == false) 
                     {
                         enemy.setHealth(enemy.getHealth() - playerCharacter.getAttack());
@@ -88,9 +91,11 @@ namespace gameCharacterBattleSystem
                     }              
                     break;
                 case 2:
+                    setBatLog(getBatLog() + "player chose to defend \n");
                     playerCharacter.setDefend(true);
                     break;
                 case 3:
+                    setBatLog(getBatLog() + "player performed a special attack \n");
                     switch (playerCharacter.getType())
                     {
                         case "Knight":
@@ -126,6 +131,7 @@ namespace gameCharacterBattleSystem
                     }
                     break;
                 case 4:
+                    setBatLog(getBatLog() + "player quit the battle \n");
                     setBattling(false);
                     setLost(true);
                     return;
@@ -201,6 +207,16 @@ namespace gameCharacterBattleSystem
         public void setLost(bool LOST)
         {
             lost = LOST;
+        }
+
+        public string getBatLog()
+        {
+            return batLog;
+        }
+
+        public void setBatLog(string BATLOG)
+        {
+            batLog = BATLOG;
         }
 
 
