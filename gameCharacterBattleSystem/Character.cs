@@ -10,6 +10,10 @@ namespace gameCharacterBattleSystem
         private string name, type;
         private bool defend=false;
 
+        
+
+
+
         public int getId()
         {
             return id;
@@ -80,6 +84,79 @@ namespace gameCharacterBattleSystem
             defend = DEFEND;
         }
 
+        public int healthCopy
+        {
+            get
+            {
+                return health;
+            }
+            set
+            {
+                health = value;
+            }
+        }
+        public int attackCopy
+        {
+            get
+            {
+                return attack;
+            }
+            set
+            {
+                attack = value;
+            }
+        }
+        public int defenceCopy
+        {
+            get
+            {
+                return defence;
+            }
+            set
+            {
+                defence = value;
+            }
+        }
+        public int idCopy
+        {
+            get
+            {
+                return id;
+            }
+            set
+            {
+                id = value;
+            }
+        }
+
+        public string nameCopy
+        {
+            get
+            {
+                return name;
+            }
+            set
+            {
+                name = value;
+            }
+        }
+        public string typeCopy
+        {
+            get
+            {
+                return type;
+            }
+            set
+            {
+                type = value;
+            }
+        }
+
+
+        public Character()
+        {
+
+        }
 
 
         public Character (int ID, int HEALTH, int ATTACK, int DEF, string NAME, string TYPE)
@@ -92,6 +169,9 @@ namespace gameCharacterBattleSystem
             type = TYPE;
 
         }
+
+
+
 
     }
 }

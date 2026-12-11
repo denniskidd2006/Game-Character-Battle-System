@@ -14,6 +14,11 @@ namespace gameCharacterBattleSystem
             maxHealth = HEALTH;
         }
 
+        public Mage()
+        {
+
+        }
+
         public void heal()
         {
             if (getHealth() + (maxHealth / 5) <= maxHealth)

@@ -12,6 +12,11 @@ namespace gameCharacterBattleSystem
 
         }
 
+        public Knight()
+        {
+
+        }
+
         public int shieldBash()
         {
             return getAttack() * 2;

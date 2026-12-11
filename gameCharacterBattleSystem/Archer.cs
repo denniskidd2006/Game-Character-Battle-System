@@ -11,6 +11,10 @@ namespace gameCharacterBattleSystem
         {
 
         }
+        public Archer()
+        {
+
+        }
 
         public int powerShot()
         {

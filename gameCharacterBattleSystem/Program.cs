@@ -1,5 +1,5 @@
 ﻿using System.Security.Cryptography.X509Certificates;
-
+using System.Text.Json;
 namespace gameCharacterBattleSystem
 {
     internal class Program
@@ -7,29 +7,80 @@ namespace gameCharacterBattleSystem
         
         static void Main(string[] args)
         {
-            //string start = File.ReadLines("battleLog.txt").First();
 
-            //if (start == "start")
-            //{
 
-            //}
+            string test;
 
-            
-
+            int score = 0;
 
             BattleData batData = new BattleData();
 
             BattleController controller;
 
-            Console.WriteLine( );
+           // Console.WriteLine( );
             Manager man1 = new Manager();
             Knight andy = new Knight(0, 150, 10, 1, "andy");
             Archer mandy = new Archer(1, 75, 20, 1, "mandy");
             Mage randy = new Mage(2, 100, 12, 1, "randy");
 
-            man1.addCharacter(andy);
-            man1.addCharacter(mandy);
-            man1.addCharacter(randy);
+            bool quit=false;
+
+            //File.WriteAllText("startUp.txt", "");
+            string startUp = File.ReadAllText("startUp.txt");
+
+            if (startUp == "start")
+            {
+                Console.WriteLine("a new game is made. press any key to continue");
+                Console.ReadKey();
+
+                
+
+
+            }
+            else
+            {
+                Console.WriteLine("carryone on from your last game");
+                
+                
+                //File.WriteAllText("loading.json", test);
+                string loaded = File.ReadAllText("loading.json");
+                Character loadedCharacter = JsonSerializer.Deserialize<Knight>(loaded);
+                andy.setHealth(loadedCharacter.getHealth());
+                andy.setId(loadedCharacter.getId());
+
+                loaded = File.ReadAllText("loading2.json");
+                loadedCharacter = JsonSerializer.Deserialize<Archer>(loaded);
+                mandy.setHealth(loadedCharacter.getHealth());
+                mandy.setId(loadedCharacter.getId());
+
+                loaded = File.ReadAllText("loading3.json");
+                loadedCharacter = JsonSerializer.Deserialize<Mage>(loaded);
+                randy.setHealth(loadedCharacter.getHealth());
+                randy.setId(loadedCharacter.getId());
+
+                loaded = File.ReadAllText("score.txt");
+                score = int.Parse(loaded);
+
+                Console.ReadKey();
+
+
+            }
+
+            File.WriteAllText("startUp.txt", "");
+
+
+            if (andy.getHealth() > 0)
+            {
+                man1.addCharacter(andy);
+            }
+            if (mandy.getHealth() > 0)
+            {
+                man1.addCharacter(mandy);
+            }
+            if (randy.getHealth() > 0)
+            {
+                man1.addCharacter(randy);
+            }
 
             Console.WriteLine(  man1.getCharacter(1));
 
@@ -39,9 +90,23 @@ namespace gameCharacterBattleSystem
 
             bool exitGame = false;
 
-            int score=0;
+           
 
             Character tempChar = new Character(1,1,1,1 , "" ,"");
+
+            
+            //string test = JsonSerializer.Serialize(andy);
+            //Console.WriteLine(test);
+            
+
+            //File.WriteAllText("loading.json", test);
+            //string loaded = File.ReadAllText("loading.json");
+           
+
+            //Character loadedCharacter = JsonSerializer.Deserialize<Knight>(loaded);
+            //Console.WriteLine(loadedCharacter.getType());
+
+            //Console.ReadLine();
 
             while (exitGame ==false)
             {
@@ -59,8 +124,9 @@ namespace gameCharacterBattleSystem
 
 
 
-
+                Console.WriteLine("current score: " + score);
                 Console.WriteLine("choose your character to enter the battle");
+
 
                 for (int i = 0; i < man1.getCharCount(); i++)
                 {
@@ -68,7 +134,7 @@ namespace gameCharacterBattleSystem
                     Console.WriteLine("current health:" + man1.getCharacter(i).getHealth());
                 }
                 Console.WriteLine();
-                Console.WriteLine("enter " + (man1.getCharCount() + 1) + " to quit");
+                Console.WriteLine("enter " + (man1.getCharCount() + 1) + " to quit and start a new game");
                 Console.WriteLine();
                 Console.WriteLine("enter " + (man1.getCharCount() + 2) + " to search for characters by name");
                 Console.WriteLine();
@@ -93,6 +159,7 @@ namespace gameCharacterBattleSystem
                         if (key == man1.getCharCount() + 1)
                         {
                             exitGame = true;
+                            quit = true;
                             break; 
                         }
                         else if (key == man1.getCharCount() + 2)
@@ -167,6 +234,13 @@ namespace gameCharacterBattleSystem
                     controller.playerTurn();
                     Console.WriteLine();
 
+                    test = JsonSerializer.Serialize(andy);
+                    File.WriteAllText("loading.json", test);
+                    test = JsonSerializer.Serialize(mandy);
+                    File.WriteAllText("loading2.json", test);
+                    test = JsonSerializer.Serialize(randy);
+                    File.WriteAllText("loading3.json", test);
+
                     //batData.setLog(batData.getLog() + "player health: " + man1.getCharacter(key).getHealth() + "\n");
                     //batData.setLog(batData.getLog() + "enemy health: " + controller.getEnemy().getHealth() + "\n");
 
@@ -183,6 +257,8 @@ namespace gameCharacterBattleSystem
                     score++;
                     batData.setLog(batData.getLog() + "player won the round. current score: " + score + "\n");
                     batData.setLog(batData.getLog() + "" + "\n");
+
+                    File.WriteAllText("score.txt", score.ToString());
 
                 }
                 else
@@ -212,14 +288,18 @@ namespace gameCharacterBattleSystem
                 batData.writeToFile();
                 Console.WriteLine();
                 Console.WriteLine("press any key to continue");
-                Console.ReadLine();
+                Console.ReadKey();
                 Console.Clear();
                 
 
             }
+
+            //if (quit == false)
+            //{
+                File.WriteAllText("startUp.txt", "start");
+            //}
             
-            
-            
+
 
 
             //Console.WriteLine(man1.getCharacter(key).getName());
