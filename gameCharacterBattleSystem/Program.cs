@@ -13,7 +13,7 @@ namespace gameCharacterBattleSystem
 
             int score = 0;
 
-            BattleData batData = new BattleData();
+            interfaceData batData = new BattleData();
 
             BattleController controller;
 
@@ -39,7 +39,7 @@ namespace gameCharacterBattleSystem
             }
             else
             {
-                Console.WriteLine("carryone on from your last game");
+                Console.WriteLine("carry on on from your last game");
                 
                 
                 //File.WriteAllText("loading.json", test);

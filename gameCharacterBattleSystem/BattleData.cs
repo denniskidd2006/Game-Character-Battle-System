@@ -4,7 +4,7 @@ using System.Text;
 
 namespace gameCharacterBattleSystem
 {
-    public class BattleData
+    public class BattleData : interfaceData
     {
         private string battleLog="";
         public BattleData() 
