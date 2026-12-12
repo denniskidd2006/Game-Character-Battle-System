@@ -35,3 +35,12 @@ this cycle repeats until all characters die.
 7) the program can now be ran. 
 
 **DESIGN CHOICES**
+
+Separated character types into unique classes all inheriting the "Character" parent class.
+this allows me to assign special abilities to each class
+in the case of the mage, it allows me to make use of a "max health" attribute that only the mage needs for his special ability to calculate the healing he will receive
+
+the BattleData class has was created to allow me to write to text files seamlessly from both the main of program.cs and also in battle controller, updating the contents after each cycle of an individual battle 
+
+the battle controller class is also of great importance. this acts as an example of encapsulation amongst the program as well as allowing me to separately create enemies that are local to that specific battle and store the relevant character only inside of an object.
+using this, I can store all the data needed for an ongoing battle in one location, and make use of methods such as "playerTurn()" in a loop when appropriate to carry out an entire battle. 
