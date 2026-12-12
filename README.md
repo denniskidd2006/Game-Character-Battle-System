@@ -43,4 +43,4 @@ in the case of the mage, it allows me to make use of a "max health" attribute th
 the BattleData class has was created to allow me to write to text files seamlessly from both the main of program.cs and also in battle controller, updating the contents after each cycle of an individual battle 
 
 the battle controller class is also of great importance. this acts as an example of encapsulation amongst the program as well as allowing me to separately create enemies that are local to that specific battle and store the relevant character only inside of an object.
-using this, I can store all the data needed for an ongoing battle in one location, and make use of methods such as "playerTurn()" in a loop when appropriate to carry out an entire battle. 
+using this, I can store all the data needed for an ongoing battle in one location, and make use of methods such as "playerTurn()" in a loop when appropriate to carry out an entire battle, while it also contains attributes used for conditions on these same said loops such as "win". 
