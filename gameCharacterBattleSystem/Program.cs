@@ -7,7 +7,12 @@ namespace gameCharacterBattleSystem
         
         static void Main(string[] args)
         {
-
+            File.AppendAllText("startUp.txt", "");
+            File.AppendAllText("loading.json", "");
+            File.AppendAllText("loading2.json", "");
+            File.AppendAllText("loading.3json", "");
+            File.AppendAllText("score.txt", "");
+            File.AppendAllText("battleLog.json", "");
 
             string test;
 
